@@ -1,3 +1,5 @@
 \subsection{Conclusion}
 
 The slave loop makes the motor faster, removes the effect of friction and stops a motor side disturbance before it turns the hoop far. With the same master gain the ball stops in \val{mI8} instead of about 5\,s. The delay of the camera limits the master gain, and the Smith predictor moves this limit. All three parts together were needed to stop the ball in about 1\,s, while without control it swings for more than 5\,s.
+
+We would use cascade control when a second variable can be measured, the inner loop is clearly faster than the outer loop, and the main disturbances enter the inner loop.
