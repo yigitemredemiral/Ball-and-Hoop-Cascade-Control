@@ -1,0 +1,35 @@
+# builds and temporary files
+build/
+dist/
+__pycache__/
+*.pyc
+*.su
+*.obj
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.synctex.gz
+# the EXE is in the release
+*.exe
+# old copies
+*.bak
+*.zip
+/firmware_as5600_yedek/
+/report/*
+!/report/kaskad/
+/report/kaskad/eski_*/
+# raw measurements: only the data of the final report is kept
+/olcumler/*
+!/olcumler/2026-12-26_kaskad/
+*.pkl
+*.mp4
+# course files and own notes
+/407_Project_Menu_updated.pdf
+/EE407_Project_Assignments.docx
+/ekip_sorulari.txt
+/PROJE_OZETI.md
+Calisma.*
+Calisma_kagidi.pdf

@@ -1,0 +1,183 @@
+\section{Objective}
+
+A steel ball rolls inside a hoop that a DC motor can turn. The ball swings like a pendulum and takes many seconds to stop. The aim of this experiment is to stop it quickly with a cascade control system and to see what each loop does. The hoop speed is controlled by a fast slave loop and the ball angle by a master loop. You will identify the motor and the ball, design a P and a PI slave controller, choose the gain of the master controller with the root locus, and compare the cascade system with a single loop. Then a time delay is added to the ball measurement and a Smith predictor is used against it. At the end you get three goals and design the whole controller yourself.
+
+\section{Experimental Setup}
+
+The setup is shown in Figure~\ref{fig:sketch}. The hoop turns with speed $\omega$. The ball angle $\psi$ is measured from the bottom of the hoop and does not turn with it.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.42\textwidth}\centering
+\begin{tikzpicture}[scale=0.72, >=Latex]
+  \def\Rh{2.6}
+  \draw[line width=3pt, black!70] (0,0) circle (\Rh);
+  \fill (0,0) circle (2.5pt);
+  \draw[dashed, gray] (0,0) -- (0,-\Rh-0.4);
+  \coordinate (B) at ({-90+35}:{\Rh-0.42});
+  \draw[thick, orange!80!black] (0,0) -- (B);
+  \draw[fill=black!85] (B) circle (0.36);
+  \draw[->, orange!80!black, thick] (0,-1.3) arc (-90:-57:1.3) node[midway, below=1pt] {$\psi$};
+  \draw[->, thick, blue!70!black] (0.0,3.0) arc (90:135:3.0) node[midway, above left=-2pt] {$\omega$};
+  \draw[->, thick] (3.4,0.9) -- (3.4,0) node[right] {$g$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\textwidth}\centering\includegraphics[width=\textwidth]{figs/setup_photo.jpg}\end{minipage}
+\caption{Ball and Hoop: Variables (Left) and the Setup with the Camera Tower, Hoop and Motor Box (Right)}
+\label{fig:sketch}
+\end{figure}
+
+\subsection{Hardware Information}
+
+\textbf{Hoop and ball.} The hoop is 3D printed and carries two rubber rings. The 1 inch steel ball rolls on them without slipping.
+
+\textbf{Motor.} The hoop is fixed to a 12\,V geared DC motor. The motor driver takes the duty $u$ between $-0.95$ and $0.95$; $u=0.5$ means that the 12\,V supply is applied to the motor half of the time.
+
+\textbf{Encoder.} The encoder of the motor gives 336 counts per hoop turn. The hoop speed $\omega$ is calculated from it 1000 times per second.
+
+\textbf{Camera.} A webcam looks at the hoop. The computer finds the ball in the picture and sends $\psi$ to the control board about 30 times per second. This measurement reaches the controller about 60\,ms late.
+
+\textbf{Control board.} An STM32F103 microcontroller runs both controllers. It stops the motor if the camera loses the ball or the computer stops answering.
+
+\input{parts/wiring.tex}
+
+\subsection{Control Structure}
+
+The block diagram is given in Figure~\ref{fig:block}. The master controller $G_{ct}$ looks at the ball and asks for a hoop speed $\wset$. The slave controller $G_{cf}$ drives the motor until the hoop has this speed. $L$ is a disturbance on the motor side, for example a change of the supply voltage.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Latex, blk/.style={draw, rounded corners=2pt, minimum height=0.95cm, minimum width=1.5cm, align=center, fill=white}, sum/.style={draw, circle, inner sep=2.4pt, fill=white}]
+  \draw[dashed, blue!60!black, fill=blue!3] (3.55,1.35) rectangle (12.15,-1.75); \node[blue!60!black, font=\small, anchor=north west] at (3.6,1.3) {slave loop};
+  \node (r) at (-1.6,0) {$\psiset=0$}; \node[sum] (s1) at (0,0) {}; \node[blk] (ct) at (1.8,0) {$G_{ct}$}; \node[sum] (s2) at (4.5,0) {}; \node[blk] (cf) at (6.2,0) {$G_{cf}$}; \node[sum] (s3) at (8.5,0) {};
+  \node[blk] (v) at (10.3,0) {$G_v$\\[-2pt]{\footnotesize motor}}; \node[blk] (p) at (13.9,0) {$G_p$\\[-2pt]{\footnotesize ball}}; \node (y) at (16.3,0) {$\psi$}; \node[blk, minimum height=0.7cm] (cam) at (7.8,-2.5) {camera, $e^{-\theta s}$};
+  \draw[->] (r) -- (s1); \draw[->] (s1) -- (ct); \draw[->] (ct) -- node[above, pos=0.35] {$\wset$} (s2); \draw[->] (s2) -- (cf); \draw[->] (cf) -- node[above] {$u$} (s3); \draw[->] (s3) -- (v); \draw[->] (v) -- node[above, pos=0.75] {$\omega$} (p); \draw[->] (p) -- (y);
+  \draw[->, red!70!black] (8.5,1.9) node[above] {$L$} -- (s3);
+  \draw[->] (11.6,0) -- (11.6,-1.3) -| node[pos=0.25, above, font=\footnotesize] {encoder} (s2); \draw[->] (15.4,0) |- (cam); \draw[->] (cam) -| (s1);
+  \node[font=\footnotesize] at (-0.25,-0.4) {$-$}; \node[font=\footnotesize] at (4.25,-0.4) {$-$};
+\end{tikzpicture}}
+\caption{Cascade Control of the Ball Angle}
+\label{fig:block}
+\end{figure}
+
+\subsection{Lab Program}
+
+The experiment is run from the program \emph{Cascade Lab} (Figure~\ref{fig:app}). There is no code to write. You enter the values you calculated, press the run button and read the graph with two cursors that you can drag. Runs on the same page are drawn over each other for comparison. Untick a run to hide it and press \emph{Delete the selected run} if a run went wrong. Your model is drawn over the data as a dashed line, so you can see at once if a calculated value is wrong.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/app.png}
+\caption{Design Page of Cascade Lab (Simulated Setup)}
+\label{fig:app}
+\end{figure}
+
+Every run is saved as a CSV file and a picture in \texttt{Documents/CascadeLab}. The \emph{Results} page saves one ZIP file with every graph as a separate vector figure (PDF and SVG), the result tables and the data. Use these figures in your report. Page~9 is for the assistants and is not a part of the experiment.
+
+\subsection{Safety}
+\begin{itemize}
+  \item Keep hands, hair and cables away from the hoop while a test runs.
+  \item The red button or the Esc key stops the motor at any time.
+  \item The program stops the run if the ball swings past $75^\circ$.
+\end{itemize}
+
+\section{Preliminary Work}
+
+\subsection{Background Information}
+
+\subsubsection{Motor}
+From the duty to the hoop speed the motor and the hoop are a first order system,
+\begin{equation}
+G_v(s)=\frac{\omega(s)}{u(s)}=\frac{K}{\tau s+1}.
+\label{eq:gv}
+\end{equation}
+There is also dry friction, which takes a constant part of the duty. It cancels if only the \emph{changes} of the duty and of the speed are used, so the bump test starts from a turning motor.
+
+\subsubsection{Ball}
+With the hoop at rest the ball is a lightly damped pendulum. When the hoop accelerates, it drags the ball along. For small angles
+\begin{equation}
+\ddot\psi+2\zeta\wn\dot\psi+\wn^2\psi=m\,\dot\omega
+\qquad\Rightarrow\qquad
+G_p(s)=\frac{\psi(s)}{\omega(s)}=\frac{m\,s}{s^2+2\zeta\wn s+\wn^2}.
+\label{eq:gp}
+\end{equation}
+The gain $m=0.40$ follows from the geometry of the hoop and the rolling ball. The very small effect of a constant hoop speed is neglected.
+
+\subsubsection{Slave Loop}
+The slave loop is replaced by a modified actuator, as in Section 9.1 of the lecture notes,
+\begin{equation}
+G_v^*=\frac{G_vG_{cf}}{1+G_vG_{cf}},\qquad G_L^*=\frac{\omega}{L}=\frac{G_v}{1+G_vG_{cf}}.
+\label{eq:slave}
+\end{equation}
+Three cases are compared: \textbf{slave off}, where the set point is only converted to a duty with $u=\wset/K$, a \textbf{P} controller $G_{cf}=\kcf$, and a \textbf{PI} controller $G_{cf}=\kcf\left(1+\frac{1}{\tI s}\right)$.
+
+\subsubsection{Master Loop}
+The master controller is a P controller, $\wset=\kct(\psiset-\psi)$ with $\psiset=0$. The characteristic equation of the master loop is
+\begin{equation}
+1+\kct\,G_v^*(s)\,G_p(s)=0.
+\label{eq:char}
+\end{equation}
+Close to the bottom the program reduces $\kct$ smoothly and, in the kick tests, stops the hoop when the swing is below $4^\circ$. Otherwise the hoop would keep shaking because of friction and camera noise.
+
+\subsubsection{Time Delay and Smith Predictor}
+A delay $\theta$ in the camera path adds the phase $-\omega\theta$ to the loop and does not change the gain. The Smith predictor of Section 10.2 of the lecture notes uses the model $G_p$ with a dead time $\theta_m$ to remove the delay from the characteristic equation. In our program the measured hoop speed drives this model.
+
+\subsection{Assignments}
+
+Use $K=16$\,rad/s per duty, $\tau=0.1$\,s, $\wn=9$\,rad/s, $\zeta=0.03$ and $m=0.4$. MATLAB may be used for the plots.
+
+\begin{enumerate}
+\item\label{pw:p} \textbf{P Slave.} Find $G_v^*$ for $G_{cf}=\kcf$. Choose $\kcf$ so that the time constant becomes $\tau/5$. What is the hoop speed at steady state for $\wset=4$\,rad/s?
+\item\label{pw:pi} \textbf{PI Slave.} Use direct synthesis with $\tI=\tau$ and find $\kcf$ for a closed loop time constant of $0.05$\,s. What is the steady-state error now?
+\item\label{pw:dist} \textbf{Disturbance.} Find how much $\omega$ changes at steady state for $L=-0.1$ with slave off, with your P slave and with your PI slave.
+\item\label{pw:hold} \textbf{Set Point of the Ball.} Use \eqref{eq:gp} to find the hoop motion that keeps the ball at $\psi=5^\circ$. The program limits the hoop speed to 10\,rad/s. For how long can the ball be held there? Why is $\psiset=0$ the only useful set point?
+\item\label{pw:master} \textbf{Master Loop with an Ideal Slave.} Take $G_v^*=1$ and write \eqref{eq:char} as a second order polynomial. Which coefficient does $\kct$ change? Find the damping ratio for $\kct=4$, 8 and 12.
+\item\label{pw:rl} \textbf{Root Locus.} Sketch the root locus of \eqref{eq:char} for $\kct>0$ with your PI slave ($\tau^*=0.05$\,s) and with slave off ($\tau=0.1$\,s). Find the center of the asymptotes in both cases. Is there a gain that makes the loop unstable? What does the faster actuator bring?
+\item\label{pw:see} \textbf{Disturbance and the Master Loop.} With slave off, $L$ is a step. Show that $\psi$ returns to zero while the hoop keeps turning. Can the master loop correct this?
+\item\label{pw:delay} \textbf{Time Delay.} The ball oscillates at about $\wn$. The master loop stops adding damping when the slave loop and the delay together shift the phase by $90^\circ$ at $\wn$. Find this critical delay with your PI slave and with slave off.
+\item\label{pw:smith} \textbf{Smith Predictor.} Draw the block diagram of the master loop with a Smith predictor and write its characteristic equation for an exact model. What happens if $\theta_m$ is not equal to the real delay?
+\end{enumerate}
+
+\section{Experimental Work}
+\label{sec:work}
+
+The step numbers of the answer sheet are the same as below. Write the units.
+
+\subsection*{Page 0: Connect}
+\begin{enumerate}
+\item\label{st:con} Plug in the 12\,V adapter, the board and the camera. Turn the lamp on. Put the ball on the rails, start Cascade Lab and press \emph{Connect to the setup}. All five lines must have a green dot; press \emph{Check the motor direction} for the last one.
+
+\subsection*{Page 1: Motor}
+\item\label{st:bump} \textbf{Take the ball out.} Press \emph{Run the bump test}. The duty changes from 0.30 to 0.50 at $t=0$. Read the speed before and after the step and the time at which 63\,\% of the change is reached. Calculate $K$ and $\tau$ and enter them. The dashed line must follow the data.
+
+\subsection*{Page 2: Slave Loop}
+\item\label{st:slave} Repeat Preliminary Work \ref{pw:p} and \ref{pw:pi} with your measured $K$ and $\tau$ and enter the gains. Run the step test three times: slave off, P and PI. The set point goes to 4\,rad/s at $t=0$ and $L=-0.1$ is added at $t=2$\,s.
+\item\label{st:slaveq} Fill in the table. Which controller is the fastest, and which one removes the offset? Compare the effect of $L$ with Preliminary Work~\ref{pw:dist}.
+
+\subsection*{Page 3: Ball}
+\item\label{st:free} \textbf{Put the ball back} and wait until it rests. On the \emph{Connect} page press \emph{Find the ring and set the ball to 0$^\circ$}. Then press \emph{Run the free swing}. Put the two cursors on two peaks that are $n$ periods apart, close to the beginning. Find the period $T_d$, the logarithmic decrement $\delta=\frac1n\ln\frac{\psi_1}{\psi_{1+n}}$, then $\zeta=\frac{\delta}{\sqrt{4\pi^2+\delta^2}}$ and $\wn=\frac{2\pi}{T_d\sqrt{1-\zeta^2}}$. Enter $\wn$ and $\zeta$.
+
+\subsection*{Page 4: Master Loop}
+\item\label{st:casc} Enter $\kct=0$ and run. The hoop is only held still and the ball stops by itself. Then enter $\kct=8$ and run once with slave off and once with the PI slave. Every run starts with the same kick. How long does the ball need to stay inside $\pm5^\circ$?
+\item\label{st:rl} Open \emph{Root locus}. Every run has a numbered circle at its ball pole. Write the ball poles for $\kct=8$ with slave off and with the PI slave. Do they agree with the responses?
+\item\label{st:gain} Now change only $\kct$. Keep the PI slave and try three other gains of your own between 2 and 20: a small, a medium and a large one. Before each run look at the circle marked ``?'' on the root locus and guess if the ball will stop faster. What gets better and what gets worse when $\kct$ is increased? Look at the hoop speed too.
+
+\subsection*{Page 5: Disturbance}
+\item\label{st:dist} Enter $\kct=8$. The ball is at rest and $L=0.2$ acts for 2\,s. Run with slave off and with the PI slave. Compare how far the hoop turns. In which signal does the disturbance appear first, $\omega$ or $\psi$?
+
+\subsection*{Page 6: Time Delay}
+\item\label{st:delay} Use $\kct=8$ and the PI slave with the Smith predictor off. Add a delay of $\theta_{\mathrm{add}}=80$\,ms. Compare with the critical delay of Preliminary Work~\ref{pw:delay}. The camera path already has about 75\,ms of delay: 60\,ms until the angle arrives, and half of the time between two pictures.
+\item\label{st:smith} Keep 80\,ms and turn the Smith predictor on with $\theta_m=60+80=140$\,ms. What changes?
+
+\subsection*{Page 7: Your Design}
+\item\label{st:design} No delay is added here and nothing is given except the goals. One run kicks the ball and applies $L=0.2$ after 4\,s. Find a controller that reaches all three goals \textbf{in the same run}:
+\begin{itemize}[nosep]
+\item the ball stays inside $\pm5^\circ$ after at most \val{gts}\,s,
+\item the hoop speed is never above \val{gpk}\,rad/s,
+\item $L$ turns the hoop by at most \val{gtn}$^\circ$.
+\end{itemize}
+You choose the type and the gains of the slave controller, $\kct$, and the Smith predictor with its $\theta_m$. Start from the values you already have. Before every run write what you change and what you expect.
+\item\label{st:why} Explain your final design. Which goal was the hardest one, and which choice solved it? Repeat the final run once: are the goals still reached?
+
+\item\label{st:end} On the \emph{Results} page press \emph{Save our results as a ZIP} and copy the file to your USB stick. Runs that are not ticked are not drawn.
+\end{enumerate}

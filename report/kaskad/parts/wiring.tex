@@ -1,0 +1,31 @@
+\subsection{Connections}
+
+Figure~\ref{fig:wiring} shows the electrical connections. They are closed in the motor box; only the 12\,V plug and the two USB cables come out. All grounds are connected together.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.8\textwidth}{!}{%
+\begin{tikzpicture}[>=Latex, font=\small, box/.style={draw, rounded corners=2pt, align=center, fill=white, minimum height=1.25cm, minimum width=2.9cm}, sig/.style={font=\footnotesize, align=center}]
+  \node[box] (ad) at (0,3.0) {12\,V adapter};
+  \node[box] (buck) at (0,0) {Buck converter\\12\,V to 5\,V};
+  \node[box, minimum height=2cm] (mcu) at (5.4,0) {Control board\\STM32F103C8};
+  \node[box] (drv) at (5.4,3.0) {Motor driver\\TB6612FNG};
+  \node[box] (mot) at (11.2,3.0) {DC motor};
+  \node[box] (enc) at (11.2,0) {Encoder on the\\motor shaft};
+  \node[box] (usb) at (5.4,-2.7) {USB serial adapter\\FT232RL};
+  \node[box] (pc) at (0,-2.7) {Computer\\Cascade Lab};
+  \node[box] (cam) at (0,-5.0) {USB camera};
+  \draw[->, red!70!black, thick] (ad) -- node[sig, above] {12\,V} (drv);
+  \draw[->, red!70!black, thick] (ad) -- node[sig, right] {12\,V} (buck);
+  \draw[->, red!70!black, thick] (buck) -- node[sig, above] {5\,V} (mcu);
+  \draw[->] (mcu) -- node[sig, right] {PWM 20\,kHz (PA6)\\direction (PB12, PB14)\\standby (PB1)} (drv);
+  \draw[->, thick] (drv) -- node[sig, above, xshift=3mm] {A01, A02} (mot);
+  \draw[->] (enc) -- node[sig, above] {A (PB6), B (PB7)} (mcu);
+  \draw[dashed] (mot) -- (enc);
+  \draw[<->] (mcu) -- node[sig, right] {serial, 460800 baud\\(PA9, PA10)} (usb);
+  \draw[<->] (usb) -- node[sig, above] {USB} (pc);
+  \draw[->] (cam) -- node[sig, right] {USB, 30 pictures per second} (pc);
+\end{tikzpicture}}
+\caption{Electrical Connections}
+\label{fig:wiring}
+\end{figure}

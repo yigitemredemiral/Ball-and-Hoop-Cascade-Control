@@ -1,0 +1,96 @@
+All numbers and graphs of this section were \textbf{measured on the real setup} on 26 December 2026. Every test was made three times. The graphs show the run with the middle result and the values are medians, unless all three are given.
+
+\begin{enumerate}
+\resitem{st:con} All lines are green.
+
+\resitem{st:bump} \textbf{Bump test.} In the run of Figure~\ref{fig:bump} the speed goes from \val{ey1} to \val{ey2}\,rad/s, so $K=\frac{\val{ey2}-\val{ey1}}{0.2}=\val{eK}$\,rad/s per duty. 63\,\% of the change is at \val{ey63}\,rad/s, which is reached at $\tau=\val{eT}$\,s. The model fits the data with \val{efit}\,\%. The three runs gave $K=\val{eKall}$.
+
+\begin{figure}[H]\centering\includegraphics[width=0.85\textwidth]{figs/bump.pdf}\caption{Bump Test of the Motor}\label{fig:bump}\end{figure}
+
+\resitem{st:slave} \textbf{Slave gains.} P: $\kcf=4/\val{eK}=\val{ekP}$. PI: $\tI=\val{eT}$\,s, $\kcf=\frac{\val{eT}}{\val{eK}\cdot0.05}=\val{ekI}$.
+
+\resitem{st:slaveq} \textbf{Step test.} The responses are in Figure~\ref{fig:slave} and the values in Table~\ref{tab:slave}.
+
+\begin{figure}[H]\centering\includegraphics[width=0.82\textwidth]{figs/slave.pdf}\caption{Step Test of the Slave Loop, $L=-0.1$ After 2 s}\label{fig:slave}\end{figure}
+
+The P slave is the fastest, but it has an offset. The PI slave has no offset and also removes $L$. With slave off the speed is below 4\,rad/s even without $L$, because friction takes a part of the duty. $L$ changes the speed by \val{sOd}\,rad/s with slave off and by \val{sPd}\,rad/s with the P slave. Preliminary Work~3 gave 1.6 and 0.32\,rad/s.
+
+\begin{table}[H]\centering\caption{Slave Loop, Set Point 4 rad/s}\label{tab:slave}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{lccc}\toprule
+& $\omega$ at 1.9\,s (rad/s) & time to 63\,\% (ms) & $\omega$ with $L$ (rad/s)\\\midrule
+Slave off & \val{sOss} & \val{sOt} & \val{sOL}\\ P & \val{sPss} & \val{sPt} & \val{sPL}\\ PI & \val{sIss} & \val{sIt} & \val{sIL}\\\bottomrule
+\end{tabular}\end{table}
+
+\resitem{st:free} \textbf{Free swing.} The peaks at \val{ft1}\,s (\val{fp1}$^\circ$) and \val{ft3}\,s (\val{fp3}$^\circ$) are two periods apart (Figure~\ref{fig:free}). $T_d=\val{fTd}$\,s, $\delta=\frac12\ln\frac{\val{fp1}}{\val{fp3}}=\val{fd}$, $\zeta=\val{fz}$ and $\wn=\val{fwn}$\,rad/s.
+
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{figs/free.pdf}\caption{Free Swing of the Ball}\label{fig:free}\end{figure}
+
+The model fits with \val{ffit}\,\%. After 3\,s the ball is a little ahead of the model, because small swings are faster than large ones for a pendulum.
+
+\resitem{st:casc} \textbf{Single loop and cascade.} Table~\ref{tab:master} gives the three times of every case and Figure~\ref{fig:master} the responses. With the hoop held still the ball is still swinging after 5\,s. With $\kct=8$ and slave off it is only just inside $\pm5^\circ$ at the end. With the PI slave and the same $\kct$ it needs \val{mI8}.
+
+\begin{table}[H]\centering\caption{Time Until the Ball Stays Inside $\pm5^\circ$ (-- : Not in 5 s)}\label{tab:master}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{lcc}\toprule
+& three runs (s) & largest $\omega$ (rad/s)\\\midrule
+$\kct=0$ & \val{m0all} & \\ $\kct=8$, slave off & \val{mO8all} & \val{mO8w}\\ $\kct=4$, PI slave & \val{mI4all} & \val{mI4w}\\ $\kct=8$, PI slave & \val{mI8all} & \val{mI8w}\\ $\kct=12$, PI slave & \val{mI12all} & \val{mI12w}\\ $\kct=20$, PI slave & \val{mI20all} & \val{mI20w}\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{figs/master.pdf}\caption{Master Loop After the Same Kick: Single Loop and Cascade (Top), Master Gains with the PI Slave (Bottom)}\label{fig:master}\end{figure}
+
+\resitem{st:rl} \textbf{Root locus.} The ball poles are at $\val{rO}$ ($\zeta=\val{rzO}$) with slave off and at $\val{rI}$ ($\zeta=\val{rzI}$) with the PI slave. The real part is larger with cascade control and the ball stops faster, as in the measurement.
+
+\resitem{st:gain} \textbf{Master gain.} From 4 to 8 the ball stops faster. From 8 to 12 there is no gain in time, only a higher hoop speed. With $\kct=20$ the ball did not settle in 5\,s in any of the three runs. This gain is close to the stability limit; in another session it settled once in \val{tmI20}\,s. The root locus does not show this, because it has no delay in it: a larger $\kct$ moves the oscillation to a higher frequency, where the delay of the camera costs more phase. $\wset$ also reaches its limit of 10\,rad/s.
+
+\resitem{st:dist} \textbf{Disturbance.} The hoop turns by \val{dOh}$^\circ$ with slave off and by \val{dIh}$^\circ$ with the PI slave (Figure~\ref{fig:dist}). The largest ball angles are \val{dOp}$^\circ$ and \val{dIp}$^\circ$.
+
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{figs/dist.pdf}\caption{Disturbance $L=0.2$ for 2 s with the Ball at Rest}\label{fig:dist}\end{figure}
+
+The disturbance appears first in $\omega$. With slave off the ball swings around zero while the hoop keeps turning, so the master loop does not stop the hoop.
+
+\resitem{st:delay} \textbf{Time delay.} With 80\,ms added, the swing grows and the program stops the run at $75^\circ$ in all three runs (Figure~\ref{fig:delay}). The critical delay was \val{pdI}\,ms in total. The camera path already has about 75\,ms: 60\,ms until the angle arrives, and about 15\,ms because the angle stays the same until the next picture. So only about 50\,ms can be added.
+
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{figs/delay.pdf}\caption{Added Delay of 80 ms Without and With the Smith Predictor}\label{fig:delay}\end{figure}
+
+\resitem{st:smith} \textbf{Smith predictor.} With $\theta_m=140$\,ms the ball stays inside $\pm5^\circ$ after \val{q140all}\,s in the three runs. This is even faster than without the added delay, because the predictor also removes the 60\,ms of the camera. This is why $\theta_m$ is $60+80$\,ms.
+
+\resitem{st:design} \textbf{Design.} Table~\ref{tab:design} shows our trials. A design reaches the goals only if all three are met in the same run.
+
+\begin{table}[H]\centering\caption{Design Trials, Three Runs Each (Goals: \val{gts} s, \val{gpk} rad/s, \val{gtn}$^\circ$)}\label{tab:design}\renewcommand{\arraystretch}{1.2}\small
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{ccccc cccc}\toprule
+slave & $\kcf$ & $\tI$ (s) & $\kct$ & $\theta_m$ (ms) & time to $\pm5^\circ$ (s) & largest $\omega$ (rad/s) & hoop turn (deg) & goals met\\\midrule
+\csname @@input\endcsname design_table.tex
+\end{tabular}\end{adjustbox}\end{table}
+
+\resitem{st:why} \textbf{Final design.} We choose the PI slave with $\kcf=\val{ekI}$ and $\tI=\val{eT}$\,s, $\kct=12$ and the predictor with $\theta_m=60$\,ms. It reached all goals in three of three runs (Figure~\ref{fig:design}).
+
+The time was the hardest goal. A larger $\kct$ alone does not solve it, since the delay takes the extra damping back and the speed goes over the limit. With the predictor the same $\kct=12$ needs half of the time and less speed. The P slave is too slow by a little and lets the disturbance turn the hoop too far. A faster PI slave and $\kct=14$ did not help. The time changes from run to run because a swing of about $5^\circ$ is sometimes just inside the band and sometimes just outside.
+
+\begin{figure}[H]\centering\includegraphics[width=0.82\textwidth]{figs/design.pdf}\caption{First Trial ($\kct=8$, No Predictor) and Final Design; Shaded: $L=0.2$}\label{fig:design}\end{figure}
+
+\resitem{st:end} The ZIP file with the figures, the tables and the CSV files is in the results folder.
+\end{enumerate}
+
+\subsection{Comparison with the Simulated Setup}
+\label{sec:real}
+
+Cascade Lab can also run without the hardware. All steps were repeated on the simulated setup with the same gains (Figure~\ref{fig:real} and Table~\ref{tab:sim}).
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth]{figs/real.pdf}\caption{Measured and Simulated Runs with the Same Gains}\label{fig:real}\end{figure}
+
+The slave loop agrees within \val{xerr}\,\%. For the ball the frequency and the first swings agree, but the simulated ball needs more time to stop. The model has too little damping for small swings. With slave off the real hoop turns further, which fits a smaller motor friction than in the model. The simulation shows the right order of the controllers, but the times must be measured on the setup.
+
+\begin{table}[H]\centering\caption{Measured and Simulated Values}\label{tab:sim}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{lcc}\toprule
+& measured & simulated\\\midrule
+$\omega$ without / with $L$, slave off (rad/s) & \val{sOss} / \val{sOL} & \val{xOss} / \val{xOL}\\
+$\omega$ without / with $L$, P slave & \val{sPss} / \val{sPL} & \val{xPss} / \val{xPL}\\
+$\omega$ without / with $L$, PI slave & \val{sIss} / \val{sIL} & \val{xIss} / \val{xIL}\\
+time to $\pm5^\circ$ (s): $\kct=8$, slave off & \val{mO8all} & \val{xO8}\\
+\quad $\kct=4$, PI slave & \val{mI4all} & \val{xI4}\\
+\quad $\kct=8$, PI slave & \val{mI8all} & \val{xI8}\\
+\quad $\kct=12$, PI slave & \val{mI12all} & \val{xI12}\\
+\quad $\kct=20$, PI slave & \val{mI20all} & \val{xI20}\\
+\quad +80\,ms with Smith predictor & \val{q140all} & \val{xq140}\\
+hoop turn for $L=0.2$, slave off / PI ($^\circ$) & \val{dOh} / \val{dIh} & \val{xOh} / \val{xIh}\\
+final design: time (s), largest $\omega$, hoop turn & \val{gDts}, \val{gDpk}, \val{gDtn}$^\circ$ & \val{xDts}, \val{xDpk}, \val{xDtn}$^\circ$\\\bottomrule
+\end{tabular}\end{table}

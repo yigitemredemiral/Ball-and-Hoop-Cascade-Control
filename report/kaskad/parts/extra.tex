@@ -1,0 +1,80 @@
+\subsection{Assumed and Measured Values}
+
+The preliminary work uses assumed values. Table~\ref{tab:assumed} compares them with the measured ones. For $m$ and the delay the recorded kicks were used: the measured hoop speed was given to the ball model, and $m$ and the delay were changed until the model followed the measured ball angle. This was done for nine runs.
+
+\begin{table}[H]\centering\caption{Assumed and Measured Values}\label{tab:assumed}\renewcommand{\arraystretch}{1.2}\small
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lccl}\toprule
+& assumed & measured & how it was measured\\\midrule
+$K$ (rad/s per duty) & 16 & \val{eK} & bump test\\
+$\tau$ (s) & 0.1 & \val{eT} & bump test\\
+$\wn$ (rad/s) & 9 & \val{fwn} & free swing\\
+$\zeta$ & 0.03 & \val{fz} & free swing\\
+$m$ & 0.40 (geometry) & \val{bm} (\val{bmlo} to \val{bmhi}) & fit to nine kicks\\
+delay until the angle arrives (ms) & 70 (progress report) & \val{bth} (\val{bthlo} to \val{bthhi}) & fit to nine kicks\\
+counts per hoop turn & -- & 336 & 9.5 turns by hand, $\pm1\,\%$\\\bottomrule
+\end{tabular}\end{adjustbox}\end{table}
+
+The program uses $m=0.40$ and we use 60\,ms for the predictor. Both are inside the measured range. Two things are still assumed: the friction of the motor is constant, and the ball rolls without slipping.
+
+Table~\ref{tab:pred} repeats the design with the measured values. The changes are small, because the assumed values were already close.
+
+\begin{table}[H]\centering\caption{Predictions with the Assumed and the Measured Values}\label{tab:pred}\renewcommand{\arraystretch}{1.2}\small
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lccc}\toprule
+& assumed values & measured values & result on the setup\\\midrule
+$\kcf$ of the P slave & \val{cakP} & \val{cmkP} & used\\
+$\kcf$ of the PI slave & \val{cakI} & \val{cmkI} & used\\
+speed change for $L=-0.1$, slave off (rad/s) & \val{cadO} & \val{cmdO} & \val{sOd}\\
+speed change for $L=-0.1$, P slave (rad/s) & \val{cadP} & \val{cmdP} & \val{sPd}\\
+damping ratio for $\kct=8$, slave off & \val{cazO8} & \val{cmzO8} & --\\
+damping ratio for $\kct=8$, PI slave & \val{cazI8} & \val{cmzI8} & --\\
+critical delay, PI slave (ms) & \val{cadelayI} & \val{cmdelayI} & unstable at 155 (75 + 80)\\\bottomrule
+\end{tabular}\end{adjustbox}\end{table}
+
+\subsection{Repeatability}
+\label{sec:repeat}
+
+One of us did the whole lab again later on the same day, with new values for $K$, $\tau$, $\wn$ and $\zeta$. Table~\ref{tab:repeat} shows what changes from one session to the next.
+
+\begin{table}[H]\centering\caption{First Session (Three Runs) and Second Session}\label{tab:repeat}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{lcc}\toprule
+& first session & second session\\\midrule
+$K$ (rad/s per duty), $\tau$ (s) & \val{eK}, \val{eT} & \val{tK}, \val{tT}\\
+$\wn$ (rad/s), $\zeta$ & \val{fwn}, \val{fz} & \val{twn}, \val{tz}\\
+$\kct=8$, slave off: time to $\pm5^\circ$ (s) & \val{mO8all} & \val{tmO8}\\
+$\kct=4$, PI slave & \val{mI4all} & \val{tmI4}\\
+$\kct=8$, PI slave & \val{mI8all} & \val{tmI8}\\
+$\kct=12$, PI slave & \val{mI12all} & \val{tmI12}\\
+$\kct=20$, PI slave & \val{mI20all} & \val{tmI20}\\
+hoop turn for $L=0.2$, slave off / PI ($^\circ$) & \val{dOh} / \val{dIh} & \val{tdO} / \val{tdI}\\
++80\,ms with Smith predictor (s) & \val{q140all} & \val{tq}\\
+final design: time to $\pm5^\circ$ (s) & 0.94, 0.95, 0.95 & \val{tDts}\\\bottomrule
+\end{tabular}\end{table}
+
+The order of the controllers is the same in both sessions, but a single time can change by several tenths of a second. $\kct=20$ is close to the stability limit: a small difference decides if the ball settles or not. The final design reached all goals in both sessions, but 1.29\,s is close to the limit of 1.3\,s.
+
+\subsection{Changes During the Project}
+
+\textbf{Sensor of the hoop.} The first design had an AS5600 magnetic sensor on the hoop axis. The magnets we could find were not suitable for it, so the angle was not usable. We changed to a motor with an encoder. Its magnet disc had to be replaced by one with 3 pole pairs, so the two channels are only about $25^\circ$ apart instead of $90^\circ$. The normal quadrature counter of the microcontroller cannot read this. Our firmware finds the direction from the time between the edges.
+
+\textbf{Controller.} The first version of the experiment compared three controllers: a P controller on the ball angle, the same controller with a slow return of the hoop, and an LQR controller. On the setup (22 December, three runs each) they stopped the ball in 1.2, 1.0 and 1.6\,s. We left the LQR out, because it is not a topic of EE407. The slave loop was already in that design, but hidden from the student. Now it is the main topic, with the root locus and the Smith predictor around it.
+
+\textbf{Camera delay.} In the first tests we used 30\,ms for the predictor. With this value the kicks of the new firmware were not explained well, so we changed it to 60\,ms.
+
+\subsection{Values in the Code}
+
+Table~\ref{tab:code} lists the values that the student does not enter. The files are \texttt{app\_config.h}, \texttt{app.c}, \texttt{model.py} and \texttt{cascade\_lab.py}.
+
+\begin{table}[H]\centering\caption{Fixed Values}\label{tab:code}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}p{2.1cm}p{3.6cm}X@{}}\toprule
+value & & name in the code & reason\\\midrule
+sampling of the slave loop & 1\,kHz & \texttt{CTRL\_HZ} & 50 samples in one closed loop time constant (50\,ms)\\
+master loop & 30\,Hz & camera & a new command for every picture\\
+speed filter & 40\,Hz & \texttt{DEF\_WF\_HZ} & time constant of 4\,ms, small compared with 50\,ms\\
+duty limit & $\pm0.95$ & \texttt{DUTY\_MAX} & the integral stops at the limit (anti-windup)\\
+speed limit & 10\,rad/s & \texttt{WMAX} & the motor reaches 13\,rad/s at a duty of 0.8, so some duty is left for control\\
+set point rate limit & 300\,rad/s$^2$ & \texttt{DEF\_AMAX} & no hard steps on the gears; 4\,rad/s takes 13\,ms\\
+smaller $\kct$ near the bottom & $5^\circ$ & \texttt{REST}, \texttt{qz} & less shaking by friction and camera noise\\
+hoop is stopped & below $4^\circ$ & \texttt{REST}, \texttt{hd} & same reason\\
+stop without ball angle & 250\,ms & \texttt{MEAS\_TIMEOUT\_MS} & about 7 lost pictures\\
+stop without computer & 1\,s & \texttt{HB\_TIMEOUT\_MS} & safety\\\bottomrule
+\end{tabularx}\end{table}

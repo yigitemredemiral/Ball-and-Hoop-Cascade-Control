@@ -1,0 +1,56 @@
+BALL AND HOOP - BASKI NOTLARI (EE407 Grup 15)
+=============================================
+
+Genel
+-----
+- Malzeme: MAT BEYAZ PLA, bütün parçalar. Parlak olmasın (kamera beyaz zeminde siyah topu takip ediyor).
+- Toplam yaklaşık 0.8-0.9 kg PLA.
+- Her parçadan 1 tane basılacak (13 dosya).
+- Bütün parçalar 200 x 200 x 200 mm'nin içinde.
+- Önerilen ayar: 0.2 mm katman, 3 duvar (perimeter), üst/alt 4 katman, %20 doluluk.
+  Farklı olanlar aşağıdaki tabloda yazıyor.
+- Ölçüler mm, STL'ler zaten doğru ölçekte (ölçek %100).
+- Somun yuvalarının hepsi yandan açık: somunlar baskıdan sonra takılıyor, baskı arasında durdurmaya gerek yok.
+
+Parçalar
+--------
+Dosya              Boyut (mm)          Yön / not
+------------------ ------------------- ------------------------------------------------------------
+Stand_Bottom.stl   190 x 188 x 36      Kutunun alt kısmı (taban + 36 mm duvar). Taban tablaya. 3 duvar, %20.
+Stand_Top.stl      190 x 118 x 121     Kutunun üst kısmı. Kesik alt yüzü tablaya (olduğu gibi). 3 duvar, %20.
+                                       Destek gerekmez (duvardaki delikler köprüyle basılır).
+                                       İki parça içerideki 8 tane M3x20 cıvata + somunla birleşir.
+                                       Dış ölçü eski tek parça Stand ile birebir aynı.
+Hoop.stl           198 x 198 x 29      Disk tablaya, kenar yukarı. Destek gerekmez. Kenardaki iki
+                                       O-ring kanalının içi temiz çıkmalı.
+Hub.stl            36 x 36 x 8         %100 DOLULUK. Motor miline geçen göbek, sağlam olmalı.
+Lid.stl            190 x 118 x 7       Düz üst yüzü tablaya (alt taraftaki çerçeve yukarı baksın).
+AS5600_Arm.stl     35 x 76 x 136       Yan yatırıp DESTEKLİ basın. Üst yüzde köşelerde iki 7 x 7 cımbız deliği var. Destek sadece tabladan çıksın
+                                       ("support on build plate only"): içindeki 7 mm kablo kanalına
+                                       destek girmemeli, sonra çıkmaz.
+Arm_Plugs.stl      2 x (7 x 7 x 3.4)   Kolun üstündeki iki cımbız deliğinin tıpaları, sıkı geçme.
+                                       Düz yatırıp basın, destek gerekmez.
+Boom1.stl          24 x 190 x 17       Düz tabanı tablaya, kanal yukarı.
+Boom2_Camera.stl   112 x 186 x 139     Düz tabanı tablaya. Destek gerekmez; kamera kutusunun tabanı
+                                       ortadaki kaburgayla iki tane 40 mm'lik köprü olarak basılıyor.
+                                       Köprü çok sarkarsa köprü hızını düşürün.
+Camera_Lid.stl     112 x 56 x 21       TERS çevirip, düz üst yüzü tablaya.
+Cover_Base.stl     14 x 70 x 6         TERS çevirip (düz üst yüzü tablaya). Kablo kanalı kapağı.
+Cover_Boom1.stl    14 x 160 x 6        TERS çevirip.
+Cover_Boom2.stl    14 x 99 x 6         TERS çevirip.
+
+Önce bunu deneyin
+-----------------
+- Kanal kapakları sıkı geçme (her yanda 0.15 mm boşluk). Önce Cover_Base'i basın ve Boom1'in
+  kanalına takarak deneyin. Hiç girmiyorsa ya da çok gevşekse haber verin, ölçüyü düzeltelim.
+- Hub'daki mil deliği 6 mm D milli motor için. Hub'ı erken basıp mile takarak deneyin.
+
+Sıra önerisi
+------------
+1. Hub ve Cover_Base (küçük, tolerans denemesi)
+2. Hoop
+3. Stand_Bottom, Stand_Top ve Lid
+4. AS5600_Arm, Boom1, Boom2_Camera, Camera_Lid
+5. Cover_Boom1 ve Cover_Boom2
+
+parts.txt: Fusion'dan çıkan boyut ve hacim listesi.

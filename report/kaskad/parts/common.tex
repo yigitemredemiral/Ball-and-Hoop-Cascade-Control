@@ -1,0 +1,76 @@
+% shared preamble of the three documents (sheet, preliminary work solutions, progress report)
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper, margin=2.5cm, top=2.8cm, bottom=2.8cm]{geometry}
+\usepackage{graphicx, amsmath, amssymb, booktabs, float, adjustbox, caption, enumitem, lmodern, tabularx, fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, angles, quotes}
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=black]{hyperref}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize, breaklines=true, columns=fullflexible, keepspaces=true, showstringspaces=false, commentstyle=\color{green!40!black}, keywordstyle=\color{blue!60!black}, stringstyle=\color{orange!70!black}, numbers=left, numberstyle=\tiny\color{gray}, numbersep=6pt, aboveskip=4pt}
+\captionsetup{font=small, labelfont=bf, textfont=it}
+\setlist{itemsep=3pt, topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Term Project - Cascade Control of a Ball and Hoop}
+\fancyhead[R]{METU-EEE}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\makeatletter
+\newcommand{\val}[1]{\@ifundefined{v@#1}{\textcolor{red}{\textbf{??}}}{\csname v@#1\endcsname}}
+\makeatother
+\input{values.tex}
+
+\newcommand{\simfigure}[4][\textwidth]{\begin{figure}[H]\centering
+  \includegraphics[width=#1, height=0.3\textheight, keepaspectratio]{#2}\caption{#3}\label{#4}\end{figure}}
+\newcommand{\wset}{\omega_{\mathrm{set}}}\newcommand{\psiset}{\psi_{\mathrm{set}}}
+\newcommand{\kct}{k_{ct}}\newcommand{\kcf}{k_{cf}}\newcommand{\tI}{\tau_I}\newcommand{\wn}{\omega_n}
+% empty box for a measured result
+\newcommand{\measbox}[1]{\par\noindent\fbox{\begin{minipage}[t][#1][t]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}\footnotesize\textcolor{gray}{Measured:}\end{minipage}}\par}
+% empty box for an answer (student sheet)
+\newcommand{\ansbox}[1]{\par\nobreak\noindent\fbox{\begin{minipage}[t][#1][t]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}\hfill\end{minipage}}\par}
+\newcommand{\resitem}[1]{\item[\ref{#1}.]}
+% header of the answer sheets: \namefields{names}{section}{date}
+\newcommand{\namefields}[3]{\noindent
+  \begin{tabular}{@{}l@{}}
+  Names: {\small #1}\\[-4pt]\rule{\textwidth}{0.4pt}\\[8pt]
+  Section: #2\\[-4pt]\rule{0.4\textwidth}{0.4pt}\\[8pt]
+  Date: #3\\[-4pt]\textcolor{red}{\rule{0.4\textwidth}{0.4pt}}
+  \end{tabular}\par\bigskip}
+\newcommand{\groupnames}{Oğuz Kaan Doğru, Göktuğhan Efe Ekinci, Yiğit Emre Demiral}
+
+% title page: \titlepagex{document type}{bottom lines}
+\newcommand{\titlepagex}[2]{%
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north west] at ($(current page.north west)+(1.2cm,-1.3cm)$) {\includegraphics[width=3.2cm]{figs/metu_logo.png}};
+  \draw[red!80!black, line width=0.8pt] ($(current page.north west)+(1.5cm,-3.2cm)$) -- ++(2.8cm,0);
+  \draw[black, line width=0.6pt] ($(current page.north west)+(4.6cm,-1.0cm)$) -- ($(current page.north west)+(4.6cm,-14.5cm)$);
+  \node[rotate=90, anchor=south, align=left, font=\Large] at ($(current page.north west)+(3.0cm,-12.5cm)$) {Middle East Technical University\\Electrical and Electronics Engineering Department};
+  \draw[black, line width=0.6pt] ($(current page.north west)+(1.5cm,-21.0cm)$) -- ++(2.8cm,0);
+  \node at ($(current page.north west)+(2.9cm,-22.5cm)$) {\includegraphics[width=1.6cm]{figs/eee_logo.png}};
+  \draw[black, line width=0.6pt] ($(current page.north west)+(4.6cm,-21.0cm)$) -- ($(current page.north west)+(4.6cm,-27cm)$);
+\end{tikzpicture}
+\hspace*{2.6cm}\begin{minipage}[t]{0.8\textwidth}
+\vspace*{3cm}
+\centering
+{\LARGE\bfseries EE407 - Process Control Laboratory\par}
+\vspace{1cm}
+\includegraphics[width=0.72\textwidth]{figs/setup_photo.jpg}\par
+\vspace{1cm}
+\raggedleft{\Large\bfseries Term Project - Group 15\par}
+\vspace{0.4cm}
+\centering{\Large\bfseries Cascade Control of a Ball and Hoop\par}
+\vspace{0.3cm}
+{\large #1\par}
+\vspace{1.5cm}
+\raggedleft
+2026\par\medskip
+#2\par
+\end{minipage}
+\end{titlepage}}

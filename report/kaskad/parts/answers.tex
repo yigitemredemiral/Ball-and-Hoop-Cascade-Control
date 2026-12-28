@@ -1,0 +1,53 @@
+\begin{enumerate}
+\item \textbf{P Slave.}
+\begin{equation*}
+G_v^*=\frac{K\kcf}{\tau s+1+K\kcf}=\frac{K\kcf/(1+K\kcf)}{\tau^*s+1},\qquad \tau^*=\frac{\tau}{1+K\kcf}.
+\end{equation*}
+$\tau^*=\tau/5$ needs $1+K\kcf=5$, so $\kcf=4/16=\val{pkP}$. The gain is $4/5=0.8$ and the hoop turns at $0.8\cdot4=3.2$\,rad/s. The offset is 20\,\%.
+
+\item \textbf{PI Slave.} With $\tI=\tau$ the zero cancels the motor pole and $G_vG_{cf}=\frac{K\kcf}{\tau s}$. Then
+\begin{equation*}
+G_v^*=\frac{1}{\tau^*s+1},\quad \tau^*=\frac{\tau}{K\kcf}=0.05\ \text{s}\quad\Rightarrow\quad \kcf=\frac{0.1}{16\cdot0.05}=\val{pkI}.
+\end{equation*}
+The gain is 1, so there is no steady-state error.
+
+\item \textbf{Disturbance.} From $G_L^*(0)$: with slave off $\Delta\omega=KL=16(-0.1)=-1.6$\,rad/s. With the P slave $\Delta\omega=\frac{KL}{1+K\kcf}=-0.32$\,rad/s. With the PI slave $G_L^*(0)=0$, so the speed returns to the set point.
+
+\item \textbf{Set Point of the Ball.} For constant $\psi$ the derivatives of $\psi$ are zero and \eqref{eq:gp} gives $\dot\omega=\wn^2\psi/m=81\cdot0.0873/0.4=\val{pacc}$\,rad/s$^2$. The hoop must accelerate all the time. It reaches 10\,rad/s after \val{pt10}\,s and then the ball falls back. The reason is the zero of $G_p$ at the origin: a constant hoop speed has no effect on the ball at steady state. Only $\psiset=0$ can be held.
+
+\item \textbf{Master Loop with an Ideal Slave.}
+\begin{equation*}
+s^2+(2\zeta\wn+m\kct)s+\wn^2=0,\qquad \zeta_{cl}=\zeta+\frac{m\kct}{2\wn}.
+\end{equation*}
+$\kct$ changes only the damping term. $\zeta_{cl}=\val{pzida}$, \val{pzidb} and \val{pzidc} for $\kct=4$, 8 and 12. A P controller on the angle works like a D controller here, since the zero of $G_p$ differentiates the hoop speed.
+
+\item \textbf{Root Locus.} The open loop poles are $-1/\tau^*$ and $-0.27\pm j9$ and the zero is at 0. There are two asymptotes at $\pm90^\circ$ with
+\begin{equation*}
+\sigma_c=\frac{-1/\tau^*-2\zeta\wn-0}{2}=\val{pcI}\ \text{(PI slave)},\qquad \val{pcO}\ \text{(slave off)}.
+\end{equation*}
+The loci are given in Figure~\ref{fig:locus}.
+
+\begin{figure}[H]\centering\includegraphics[width=0.95\textwidth]{figs/locus.pdf}\caption{Root Loci of the Master Loop with the PI Slave and with Slave Off}\label{fig:locus}\end{figure}
+
+With $a=\tau^*$ the characteristic polynomial is $as^3+(1+2\zeta\wn a)s^2+(2\zeta\wn+a\wn^2+m\kct)s+\wn^2$. The Routh condition $(1+2\zeta\wn a)(2\zeta\wn+a\wn^2+m\kct)>a\wn^2$ holds for every $\kct>0$, so no gain makes the loop unstable without delay. The faster actuator moves the asymptotes to the left. For $\kct=8$ the ball poles are at $\val{pIreb}\pm j\val{pIimb}$ ($\zeta=\val{pIzb}$) with the PI slave and at $\val{pOreb}\pm j\val{pOimb}$ ($\zeta=\val{pOzb}$) with slave off. The same gain gives much more damping with cascade control.
+
+\item \textbf{Disturbance and the Master Loop.} For a step $L/s$ the final value of $\psi$ is
+\begin{equation*}
+\lim_{s\to0}s\cdot\frac{G_vG_p}{1+\kct\frac{1}{K}G_vG_p}\cdot\frac{L}{s}=0,\qquad\text{since } G_p(0)=0.
+\end{equation*}
+The speed goes to $\omega=KL$, because the master output $-\kct\psi$ is zero. The ball rests at the bottom while the hoop turns, so the master loop sees no error. Only a controller that measures $\omega$ can correct this.
+
+\item \textbf{Time Delay.} $\wn\theta+\tan^{-1}(\wn\tau^*)=90^\circ$. With the PI slave the actuator takes \val{plagI}$^\circ$ and $\theta=\val{pdI}$\,ms. With slave off it takes \val{plagO}$^\circ$ and $\theta=\val{pdO}$\,ms. A faster slave loop leaves more room for the delay of the camera.
+
+\item \textbf{Smith Predictor.} The model output without delay is fed back, and the difference between the measurement and the delayed model output is added (Figure~\ref{fig:smith}).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex, blk/.style={draw, rounded corners=2pt, minimum height=0.8cm, minimum width=1.3cm}, sum/.style={draw, circle, inner sep=2.2pt}]
+\node (r) at (-1.3,0) {$\psiset$}; \node[sum] (a) at (0,0) {}; \node[blk] (c) at (1.6,0) {$\kct$}; \node[blk] (v) at (4,0) {$G_v^*$}; \node[blk] (p) at (7.2,0) {$G_p$}; \node (y) at (11.6,0) {$\psi$}; \node[blk] (d) at (9.0,-2.9) {$e^{-\theta s}$};
+\node[blk] (m) at (7.2,-1.4) {$\tilde G_p$}; \node[blk] (e) at (5.0,-2.1) {$e^{-\theta_ms}$}; \node[sum] (b) at (3.0,-2.9) {}; \node[sum] (f) at (1.2,-1.4) {};
+\draw[->] (r)--(a); \draw[->] (a)--(c); \draw[->] (c)--node[above]{$\wset$}(v); \draw[->] (v)--node[above]{$\omega$}(p); \draw[->] (p)--(y); \draw[->] (10.6,0)|-(d); \draw[->] (d)--(b); \draw[->] (5.8,0)|-(8.4,-0.7)|-(m); \draw[->] (m)--(f); \draw[->] (6.2,-1.4)|-(e); \draw[->] (e)-|node[pos=0.92,right]{\footnotesize$-$}(b); \draw[->] (b)-|(f); \draw[->] (f)-|node[pos=0.9,left]{\footnotesize$-$}(a);
+\end{tikzpicture}
+\caption{Master Loop with a Smith Predictor}\label{fig:smith}\end{figure}
+
+For an exact model the two delayed signals cancel and $1+\kct G_v^*G_p=0$, the equation without delay. If $\theta_m\neq\theta$, the term $\kct G_v^*G_p\left(e^{-\theta s}-e^{-\theta_ms}\right)$ stays in the characteristic equation and some damping is lost.
+\end{enumerate}

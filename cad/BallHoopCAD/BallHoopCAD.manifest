@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "EE407 Group 15",
+  "description": {"": "Builds the Ball and Hoop printed parts and exports STL files"},
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

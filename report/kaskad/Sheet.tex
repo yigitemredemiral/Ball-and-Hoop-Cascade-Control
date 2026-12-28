@@ -1,0 +1,64 @@
+\documentclass[11pt, a4paper]{article}
+\input{parts/common.tex}
+\begin{document}
+\titlepagex{Experimental Sheet}{Prepared by Oğuz Kaan Doğru, Göktuğhan Efe Ekinci, Yiğit Emre Demiral}
+\input{parts/body.tex}
+
+\newpage
+\namefields{}{}{}
+\setcounter{section}{0}
+\section{Preliminary Work Answers}
+\begin{enumerate}
+\item \textbf{P Slave.}\ansbox{4.9cm}
+\item \textbf{PI Slave.}\ansbox{4.9cm}
+\item \textbf{Disturbance.}\ansbox{4.4cm}
+\item \textbf{Set Point of the Ball.}\ansbox{5.2cm}
+\item \textbf{Master Loop with an Ideal Slave.}\ansbox{5.2cm}
+\item \textbf{Root Locus.}\ansbox{9.4cm}
+\item \textbf{Disturbance and the Master Loop.}\ansbox{5.4cm}
+\item \textbf{Time Delay.}\ansbox{5cm}
+\item \textbf{Smith Predictor.}\ansbox{8.6cm}
+\end{enumerate}
+
+\newpage
+\namefields{}{}{}
+\section{Experimental Procedure Results}
+\renewcommand{\arraystretch}{1.55}
+\newcommand{\B}{\hspace*{2.1cm}}
+\begin{enumerate}
+\resitem{st:bump} \textbf{Bump test.}\quad speed before: \rule{1.6cm}{.3pt}\quad after: \rule{1.6cm}{.3pt}\quad 63\,\% time: \rule{1.6cm}{.3pt}
+\ansbox{2.6cm}
+$K=$ \rule{2.5cm}{.3pt}\qquad $\tau=$ \rule{2.5cm}{.3pt}\qquad fit: \rule{1.8cm}{.3pt}
+\resitem{st:slave} \textbf{Slave gains.}
+\ansbox{2.6cm}
+\resitem{st:slaveq} \textbf{Step test.}\par
+\begin{tabular}{|l|c|c|c|}\hline & $\omega$ at 1.9\,s (rad/s) & time to 63\,\% (s) & $\omega$ with $L$ (rad/s)\\\hline Slave off & \B&\B&\B\\\hline P & & & \\\hline PI & & & \\\hline\end{tabular}
+\ansbox{2.8cm}
+\resitem{st:free} \textbf{Free swing.}\quad peaks used: (\rule{1.3cm}{.3pt}\,s, \rule{1.3cm}{.3pt}$^\circ$), (\rule{1.3cm}{.3pt}\,s, \rule{1.3cm}{.3pt}$^\circ$),\quad $n=$ \rule{0.8cm}{.3pt}
+\ansbox{4.0cm}
+$\wn=$ \rule{2.5cm}{.3pt}\qquad $\zeta=$ \rule{2.5cm}{.3pt}\qquad fit: \rule{1.8cm}{.3pt}
+\resitem{st:casc} \textbf{Single loop and cascade.}\par
+\begin{tabular}{|l|c|c|c|}\hline & $\kct=0$ & $\kct=8$, slave off & $\kct=8$, PI slave\\\hline inside $\pm5^\circ$ after & \B&\B&\B\\\hline\end{tabular}
+\resitem{st:rl} \textbf{Root locus.}\quad slave off: \rule{4cm}{.3pt}\quad PI slave: \rule{4cm}{.3pt}
+\ansbox{2.4cm}
+\resitem{st:gain} \textbf{Master gain}, PI slave.\par
+\begin{tabular}{|l|c|c|c|}\hline & $\kct=$\hspace*{1cm} & $\kct=$\hspace*{1cm} & $\kct=$\hspace*{1cm}\\\hline inside $\pm5^\circ$ after & \B&\B&\B\\\hline largest $\omega$ & & & \\\hline\end{tabular}
+\ansbox{2.6cm}
+\resitem{st:dist} \textbf{Disturbance.}\par
+\begin{tabular}{|l|c|c|}\hline & slave off & PI slave\\\hline largest $\psi$ & \B&\B\\\hline hoop moved & & \\\hline\end{tabular}
+\ansbox{2.8cm}
+\resitem{st:delay} \textbf{Time delay}, $\theta_{\mathrm{add}}=80$\,ms, predictor off.
+\ansbox{2.2cm}
+\resitem{st:smith} \textbf{Smith predictor}, $\theta_m=140$\,ms.\quad inside $\pm5^\circ$ after: \rule{2cm}{.3pt}
+\ansbox{2.2cm}
+\resitem{st:design} \textbf{Your design.}\par
+{\small\renewcommand{\arraystretch}{1.85}\setlength{\tabcolsep}{4pt}\begin{tabular}{|c|p{0.95cm}|p{0.95cm}|p{0.95cm}|p{0.95cm}|p{1.0cm}|p{3.3cm}|p{1.05cm}|p{1.05cm}|p{1.05cm}|}\hline Run & slave & $\kcf$ & $\tI$ & $\kct$ & $\theta_m$ & what I expect & time (s) & max. $\omega$ & turn ($^\circ$)\\\hline 1&&&&&&&&&\\\hline 2&&&&&&&&&\\\hline 3&&&&&&&&&\\\hline 4&&&&&&&&&\\\hline 5&&&&&&&&&\\\hline 6&&&&&&&&&\\\hline\end{tabular}}
+\resitem{st:why} \textbf{Final design and reasons.}
+\ansbox{4.6cm}
+\end{enumerate}
+
+\section{Comments and Conclusion}
+What does the slave loop do, what does the master loop do, and when would you use cascade control?
+\ansbox{4.4cm}
+\input{parts/refs.tex}
+\end{document}

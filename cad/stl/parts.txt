@@ -1,0 +1,13 @@
+Hoop            198.0 x   29.2 x  198.0 mm   234.6 cm3
+Hub              36.0 x    8.0 x   36.0 mm     3.7 cm3
+Stand_Bottom    190.0 x  188.0 x   36.0 mm   250.6 cm3
+Stand_Top       190.0 x  118.0 x  121.0 mm   303.2 cm3
+Lid             190.0 x  118.0 x    7.0 mm    68.9 cm3
+AS5600_Arm       35.0 x   75.5 x  135.5 mm    66.3 cm3
+Boom1            24.0 x  190.0 x   17.0 mm    36.0 cm3
+Boom2_Camera    112.0 x  186.0 x  139.0 mm   174.2 cm3
+Camera_Lid      112.0 x   56.0 x   20.5 mm    44.0 cm3
+Arm_Plugs         6.7 x   68.2 x    3.4 mm     0.3 cm3
+Cover_Base       13.8 x   69.5 x    6.0 mm     2.2 cm3
+Cover_Boom1      13.8 x  159.8 x    6.0 mm     5.1 cm3
+Cover_Boom2      13.8 x   99.3 x    6.0 mm     3.2 cm3
